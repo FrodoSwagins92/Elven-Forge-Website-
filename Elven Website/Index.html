@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Silverleaf Armory | Elven Masterworks</title>
+    <style>
+        
+        :root {
+            --forest: #1b3022;
+            --leaf: #3e5c43;
+            --gold: #c5a059;
+            --parchment: #fdf5e6;
+        }
+
+        body {
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+            background-color: #2c3e50; 
+            background-image: url('Images/DarkMatter.png');
+            margin: 0;
+            color: var(--forest);
+        }
+
+        #wrapper {
+            width: 95%;
+            max-width: 1100px;
+            margin: 20px auto;
+            background-color: var(--parchment);
+            border: 8px double var(--gold);
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .h-nav {
+            background-color: var(--forest);
+            display: flex;
+            justify-content: flex-start; 
+            align-items: center;        
+            border-bottom: 3px solid var(--gold);
+            position: relative;
+            min-height: 60px;
+            padding-left: 10px;      
+        }
+
+        .h-nav a, .dropbtn {
+            color: var(--gold);
+            padding: 0 25px;
+            line-height: 60px; 
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            display: inline-block;
+            vertical-align: middle;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        .h-nav a:hover, .dropdown:hover .dropbtn {
+            background-color: var(--leaf);
+        }
+
+        .home-leaf {
+            display: flex;         
+            align-items: center;   
+            justify-content: center;
+            height: 60px;          
+            padding: 0 15px !important;
+            line-height: normal;   
+        }
+
+        .home-leaf img {
+            height: 45px;          
+            width: auto;
+            display: block;
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+
+        .home-leaf:hover img {
+            filter: drop-shadow(0 0 8px var(--gold));
+            transform: scale(1.1);
+        }
+
+        .dropdown { 
+            position: relative; 
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            left: 0; 
+            background-color: var(--forest);
+            min-width: 220px;
+            z-index: 10;
+            border: 1px solid var(--gold);
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.5);
+        }
+
+        .dropdown-content a {
+            border-bottom: 1px solid #2d4a36;
+            display: block;
+            width: 100%;
+            box-sizing: border-box; 
+            text-align: left; 
+            padding-left: 15px;
+            line-height: 40px; 
+        }
+
+        .dropdown:hover .dropdown-content { 
+            display: block; 
+        }
+
+        .sidebar {
+            width: 180px;
+            float: left;
+            background: linear-gradient(to bottom, #dcd1b3, var(--parchment));
+            padding: 20px;
+            border-right: 2px solid var(--gold);
+            min-height: 500px;
+        }
+
+        .sidebar h3 { font-variant: small-caps; color: var(--leaf); }
+        .sidebar a {
+            display: block;
+            padding: 8px 0;
+            color: var(--forest);
+            text-decoration: none;
+            font-style: italic;
+        }
+
+        .sidebar a:hover { color: var(--gold); padding-left: 5px; transition: 0.3s; }
+
+        .hero {
+            position: relative;
+            height: 350px;
+            background: url('Images/StoreFront.png') center;
+            background-size: cover;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(27, 48, 34, 0.8);
+            color: var(--gold);
+            padding: 20px;
+            border: 1px solid var(--gold);
+            max-width: 400px;
+        }
+
+        .main-content {
+            margin-left: 230px;
+            padding: 30px;
+        }
+
+        h2 { border-bottom: 2px solid var(--gold); padding-bottom: 10px; color: var(--leaf); }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th { background-color: var(--leaf); color: var(--gold); padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid var(--gold); }
+        tr:nth-child(even) { background-color: #f2e9d9; }
+
+        form { background: #eee5d5; padding: 20px; border-radius: 5px; }
+        input, textarea { width: 90%; padding: 10px; margin-bottom: 10px; border: 1px solid var(--gold); }
+        button { background: var(--forest); color: var(--gold); padding: 10px 20px; border: none; cursor: pointer; }
+
+        footer {
+            clear: both;
+            background: var(--forest);
+            color: var(--gold);
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<div id="wrapper">
+    <header>
+        <nav class="h-nav">
+            <!-- The Elven Leaf Home Button -->
+            <a href="index.html" class="home-leaf">
+                <img src="Images/HomeButton.png" alt="Home">
+            </a>
+            
+            <a href="Forge.html">The Forge</a>
+            <div class="dropdown">
+                <button class="dropbtn">Armory Inventory &#9662;</button>
+                <div class="dropdown-content">
+                    <a href="InventoryPages/Bows.html">Longbows & Arrows</a>
+                    <a href="InventoryPages/Blades.html">Mithral Blades</a>
+                    <a href="InventoryPages/Staves.html">Enchanted Staves</a>
+                </div>
+            </div>
+            <a href="#contact">Order a Commission</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="hero-overlay">
+            <h1 id="greeting">Mae govannen!</h1>
+            <p>Master-crafted weaponry forged under the light of the stars in the Whispering Woods.</p>
+        </div>
+    </div>
+
+    <aside class="sidebar">
+        <h3>Lore & Guides</h3>
+        <a href="Lore&Guides/WeaponMaintenance.html">Weapon Maintenance</a>
+        <a href="Lore&Guides/MithralVsSteel.html">Mithral vs Steel</a>
+        <a href="Lore&Guides/EnchantmentSlots.html">Enchantment Slots</a>
+    </aside>
+
+    <main class="main-content">
+        <section id="location">
+            <h2>Sanctuary Location</h2>
+            <p><strong>The Hollow Oak, Silverymoon Precinct</strong><br>
+            Open from Sunrise to the Second Moonrise (6 AM - Midnight Daily)</p>
+        </section>
+
+        <section id="pricing">
+            <h2>Current Stock</h2>
+            <table>
+                <tr>
+                    <th>Weapon</th>
+                    <th>Material</th>
+                    <th>Price</th>
+                </tr>
+                <tr>
+                    <td>The Sun-Piercer Bow</td>
+                    <td>Heartwood & Gold</td>
+                    <td>1,200 GP</td>
+                </tr>
+                <tr>
+                    <td>Leaf-Blade Dagger</td>
+                    <td>Refined Mithral</td>
+                    <td>450 GP</td>
+                </tr>
+                <tr>
+                    <td>Staff of the Verdant Grove</td>
+                    <td>Elder Oak</td>
+                    <td>2,100 GP</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="team">
+            <h2>Our Artisans</h2>
+            <p><strong>Elowen Nightbreeze:</strong> Master Fletcher and Arcane Enchanter.</p>
+            <p><strong>Thaladir the Patient:</strong> Ancient Bladesmith with 400 years of experience.</p>
+        </section>
+
+        <section id="contact">
+            <h2>Commission a Custom Blade</h2>
+            <form action="mailto:elowen@silverleafarmory.com" method="post" enctype="text/plain">
+                <input type="text" name="character" placeholder="Character Name & Class" required>
+                <input type="email" name="email-address" placeholder="Contact Email" required>
+                <textarea name="details" placeholder="Describe your weapon's history and requirements..."></textarea>
+                <button type="submit">Send Message to the Forge</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Contact: <strong>Elowen Nightbreeze</strong> | Email: enightbreeze@silverleaf.com | Phone: (555) 777-ELVEN | Location: 458 Whispering Woods Way</p>
+    </footer>
+</div>
+
+<script>
+    // Dynamic Greeting Script
+    const now = new Date();
+    const hours = now.getHours();
+    let greet;
+
+    if (hours < 12) greet = "Mae govannen (Good Morning)";
+    else if (hours < 18) greet = "Elen síla lúmenn' omentielvo (Good Afternoon)";
+    else greet = "Aure entuluva (Good Evening)";
+
+    document.getElementById('greeting').innerText = greet + "!";
+</script>
+
+</body>
+</html>
